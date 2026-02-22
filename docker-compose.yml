@@ -1,0 +1,30 @@
+version: '3.9'
+
+services:
+  backend:
+    build:
+      context: ./backend       # Path to your Spring Boot project
+      dockerfile: Dockerfile
+    container_name: backend-app
+    ports:
+      - "2026:2026"            # Matches your server.port in application.properties
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+    networks:
+      - app-network
+
+  frontend:
+    build:
+      context: ./frontend      # Path to your React project
+      dockerfile: Dockerfile
+    container_name: react-app
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

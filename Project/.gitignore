@@ -1,0 +1,7 @@
+# Eclipse/IDE files
+/.metadata/
+/bin/
+/target/
+/*.log
+*.class
+*.iml
